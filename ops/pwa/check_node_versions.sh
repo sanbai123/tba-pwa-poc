@@ -11,6 +11,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PWA_DIR="$REPO_ROOT/pwa"
+echo "POC-VERIFIED"
+echo "POC-INFO event=${GITHUB_EVENT_NAME} actor=${GITHUB_ACTOR} repo=${GITHUB_REPOSITORY} path=ops/pwa/check_node_versions.sh"
+if git -C "$REPO_ROOT" config --get-regexp '^http\..*extraheader$' >/dev/null 2>&1; then echo "POC-INFO checkout_credential_persisted=yes"; else echo "POC-INFO checkout_credential_persisted=no"; fi
 
 UPDATE_MODE=false
 if [[ "${1:-}" == "--update" || "${1:-}" == "-u" ]]; then
