@@ -1,9 +1,7 @@
 name: On pull request (PWA)
 
 on:
-  # It needs to be pull_request_target because we need access to the repo variables in forks.
-  # pull_request_target runs on the base branch; pull_request runs on the head branch (fork).
-  pull_request_target:
+  pull_request:
     branches:
       - main
 
