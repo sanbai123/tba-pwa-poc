@@ -1,0 +1,48 @@
+.DS_Store
+
+**.pyc
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.pyre/
+
+ci_screenshots.pickle
+ci_screenshots_message.md
+.coverage
+coverage.xml
+.node_coverage/
+**.swp
+venv/
+.venv/
+.testmondata
+.vscode
+.idea
+
+# Compiled/Intermediate Files #
+###############################
+src/build
+src/COMMIT
+src/requirements.txt
+src/backend/web/static/javascript/tba_js/tba_keys.js
+
+# Node.js
+node_modules/
+.pnpm-store/
+
+ops/dev/keys/
+# Check in empty storage folder, ignore everything in folder
+ops/dev/storage/*
+!ops/dev/storage/.gitkeep
+src/backend/web/static/javascript/tba_js/tba_keys.js
+tba_dev_config.local.json
+
+# Ignore Firebase config modules
+.firebaserc
+**/google-services.json
+ui-debug.log
+firebase-debug.log
+
+database-debug.log
+*.egg-info/
+
+src/gunicorn.ctl

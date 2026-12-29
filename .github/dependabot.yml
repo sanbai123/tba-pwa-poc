@@ -1,0 +1,115 @@
+version: 2
+updates:
+- package-ecosystem: uv
+  directory: "/"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 7
+  open-pull-requests-limit: 10
+  groups:
+    type-stubs:
+      patterns:
+        - "types-*"
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 7
+  open-pull-requests-limit: 10
+  ignore:
+  - dependency-name: swagger-ui
+  groups:
+    react:
+      patterns:
+        - "react"
+        - "react-dom"
+        - "@types/react"
+        - "@types/react-dom"
+    mui:
+      patterns:
+        - "@mui/*"
+- package-ecosystem: npm
+  directory: "/pwa"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 7
+  open-pull-requests-limit: 10
+  ignore:
+  - dependency-name: "@types/node"
+    update-types:
+      - version-update:semver-major
+  labels:
+    - PWA
+  groups:
+    tanstack:
+      patterns:
+        - "@tanstack/*"
+    embla-carousel:
+      patterns:
+        - "embla-carousel-autoplay"
+        - "embla-carousel-react"
+    vite:
+      patterns:
+        - "vite"
+        - "vite-tsconfig-paths"
+        - "vitest"
+        - "@vitest/coverage-v8"
+        - "@julr/vite-plugin-validate-env"
+        - "@vitejs/plugin-react"
+        - "oxc-transform-react"
+    linting:
+      patterns:
+        - "oxlint"
+        - "oxlint-tsgolint"
+        - "@oxlint/*"
+        - "eslint-plugin-no-relative-import-paths"
+        - "prettier"
+        - "prettier-plugin-classnames"
+        - "prettier-plugin-merge"
+        - "prettier-plugin-tailwindcss"
+        - "@trivago/prettier-plugin-sort-imports"
+        - "@tanstack/eslint-plugin-query"
+        - "@tanstack/eslint-plugin-router"
+    sentry:
+      patterns:
+        - "@sentry/*"
+    tailwind:
+      patterns:
+        - "@tailwindcss/*"
+        - "tailwindcss"
+        - "tailwind-merge"
+        - "tw-animate-css"
+        - "cn"
+    icons:
+      patterns:
+        - "@iconify/json"
+        - "unplugin-icons"
+        - "@svgr/core"
+        - "@svgr/plugin-jsx"
+    react:
+      patterns:
+        - "react"
+        - "react-dom"
+        - "@types/react"
+        - "@types/react-dom"
+        - "react-intersection-observer"
+    firebase:
+      patterns:
+        - "firebase"
+        - "firebase-admin"
+    testing:
+      patterns:
+        - "@playwright/test"
+        - "lighthouse"
+    logging:
+      patterns:
+        - "pino"
+        - "pino-pretty"
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: daily
+  open-pull-requests-limit: 10

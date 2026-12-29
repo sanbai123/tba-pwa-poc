@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-vega",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "css": "app/style/tailwind.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": "",
+    "config": "tailwind.config.ts"
+  },
+  "aliases": {
+    "components": "~/components",
+    "utils": "cn"
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}

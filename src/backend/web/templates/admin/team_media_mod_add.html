@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Import Mod Keys{% endblock %}
+
+{% block content %}
+
+<h1>Import Mod Keys</h1>
+
+<div class="alert alert-warning">
+  <b>Warning!</b> This will clobber any codes that currently exist for these teams!
+</div>
+
+<form action="{{ url_for('admin.team_media_mod_add_post') }}" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="year">Year</label>
+        <input class="form-control" id="year" name="year" type="number" min="1" max="9999" value="{{ year }}" required>
+    </div>
+    <div class="form-group">
+        <label for="auth_codes_file">CSV file</label>
+        <input class="form-control" id="auth_codes_file" name="auth_codes_file" type="file" accept=".csv,text/csv" aria-describedby="csv_format">
+    </div>
+    <div class="form-group">
+        <label for="auth_codes_csv">Or paste CSV rows</label>
+        <textarea class="form-control" id="auth_codes_csv" name="auth_codes_csv" rows="5" aria-describedby="csv_format"></textarea>
+        <p class="help-block" id="csv_format">CSV columns are <code>team_number,code</code>. The header row is optional.</p>
+    </div>
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Import</button>
+</form>
+
+{% endblock %}

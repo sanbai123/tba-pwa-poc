@@ -1,0 +1,113 @@
+x-env-vars: &env-vars
+  PROJECT_ID: demo-test
+
+services:
+  firebase:
+    build:
+      context: ./
+      dockerfile: ./ops/dev/firebase/Dockerfile.firebase
+    environment:
+      <<: *env-vars
+    ports:
+      - "4000:4000"
+      - "4400:4400"
+      - "4500:4500"
+      - "9005:9005"
+      - "9000:9000"
+      - "9099:9099"
+
+  datastore:
+    build:
+      context: ./ops/dev/datastore/
+      dockerfile: Dockerfile.datastore
+    environment:
+      <<: *env-vars
+    ports:
+      - "8089:8089"
+    volumes:
+      - datastore-data:/data/datastore
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8089/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  tba:
+    build:
+      context: ./ops/dev/docker/
+      dockerfile: Dockerfile
+    depends_on:
+      firebase:
+        condition: service_started
+      datastore:
+        condition: service_healthy
+    volumes:
+      - ./:/tba:delegated
+    ports:
+      # GAE
+      - "8080:8080"
+      - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
+      - "8084:8084"
+      - "8085:8085"
+      - "8086:8086"
+      - "8087:8087"
+      - "8088:8088"
+      # GAE Admin
+      - "8000:8000"
+    working_dir: /tba
+    hostname: tba
+    environment:
+      - UV_PROJECT_ENVIRONMENT=/venv
+      - DATASTORE_EMULATOR_HOST=datastore:8089
+      - FIREBASE_AUTH_EMULATOR_HOST=firebase:9099
+      - FIREBASE_DATABASE_EMULATOR_HOST=firebase:9000
+
+  webpack:
+    build:
+      context: ./ops/dev/webpack/
+      dockerfile: Dockerfile.webpack
+    volumes:
+      - ./:/tba:delegated
+    working_dir: /tba
+    environment:
+      - WATCH=true
+      - PUPPETEER_SKIP_DOWNLOAD=true
+      - UV_PROJECT_ENVIRONMENT=/venv
+
+  ### Tools
+
+  lint-bash:
+    build:
+      context: ./ops/dev/docker/
+      dockerfile: Dockerfile.lint_bash
+    profiles: ["tools"]
+    volumes:
+      - ./:/tba:delegated
+    entrypoint:
+      - /bin/bash
+      - -c
+      - './ops/lint_bash.sh "$@"'
+      - --
+
+  # node_modules and the mise toolchain are volumes to keep the container's
+  # Linux installs off the host's bind mount
+  pwa-tools:
+    build:
+      context: ./ops/dev/pwa/
+      dockerfile: Dockerfile.pwa
+    profiles: ["tools"]
+    volumes:
+      - ./:/tba:delegated
+      - pwa-node-modules:/tba/pwa/node_modules
+      - pwa-pnpm-store:/pnpm/store
+      - pwa-mise:/mise
+    working_dir: /tba/pwa
+
+volumes:
+  datastore-data:
+  pwa-node-modules:
+  pwa-pnpm-store:
+  pwa-mise:
